@@ -1,0 +1,228 @@
+{
+  "stadium": {
+    "name": "MetLife Stadium",
+    "city": "East Rutherford, New Jersey",
+    "capacity": 82500,
+    "event": "FIFA World Cup 2026",
+    "address": "1 MetLife Stadium Dr, East Rutherford, NJ 07073"
+  },
+  "gates": [
+    {
+      "id": "GATE_A",
+      "name": "Gate A — North Entrance",
+      "location": "North side of stadium, near Lot 1",
+      "opens": "2 hours before kickoff",
+      "accessible": true,
+      "notes": "Primary entrance for Sections 100–120. Wheelchair ramps available. Ticket scanners 1–12."
+    },
+    {
+      "id": "GATE_B",
+      "name": "Gate B — East Entrance",
+      "location": "East side, adjacent to MetLife Transit Hub",
+      "opens": "2 hours before kickoff",
+      "accessible": true,
+      "notes": "Recommended for fans arriving via NJ Transit or shuttle. Sections 121–140. Express lane for digital tickets."
+    },
+    {
+      "id": "GATE_C",
+      "name": "Gate C — South Entrance",
+      "location": "South side near Lot 6",
+      "opens": "90 minutes before kickoff",
+      "accessible": false,
+      "notes": "Sections 141–160. No large bag entry — bag check available 200m south. ADA access redirected to Gate A."
+    },
+    {
+      "id": "GATE_D",
+      "name": "Gate D — West Entrance (VIP/Media)",
+      "location": "West side, Club Level access",
+      "opens": "3 hours before kickoff",
+      "accessible": true,
+      "notes": "VIP ticket holders, accredited media, and Suite access only. Sections 200–220 (Upper Club). Valet parking adjacent."
+    },
+    {
+      "id": "GATE_E",
+      "name": "Gate E — Fan Plaza Entrance",
+      "location": "Southeast corner, Fan Fest Zone",
+      "opens": "3 hours before kickoff",
+      "accessible": true,
+      "notes": "Main Fan Experience entrance. FIFA merchandise store, interactive zones, and food trucks outside. All-ticket holders can access Fan Plaza."
+    }
+  ],
+  "sections": [
+    {
+      "id": "SEC_100",
+      "name": "Section 100 (Lower North)",
+      "nearest_gate": "GATE_A",
+      "nearest_restroom": "RESTROOM_N1",
+      "nearest_food_stall": "FOOD_N1",
+      "level": "Lower Bowl",
+      "notes": "Field-level seating. Best for center pitch view."
+    },
+    {
+      "id": "SEC_110",
+      "name": "Section 110 (Lower North-East)",
+      "nearest_gate": "GATE_A",
+      "nearest_restroom": "RESTROOM_NE1",
+      "nearest_food_stall": "FOOD_NE1",
+      "level": "Lower Bowl",
+      "notes": "Corner seating. Good angle for goal celebrations."
+    },
+    {
+      "id": "SEC_121",
+      "name": "Section 121 (Lower East)",
+      "nearest_gate": "GATE_B",
+      "nearest_restroom": "RESTROOM_E1",
+      "nearest_food_stall": "FOOD_E1",
+      "level": "Lower Bowl",
+      "notes": "East side lower. Closest to visitor team dugout."
+    },
+    {
+      "id": "SEC_130",
+      "name": "Section 130 (Lower East-Center)",
+      "nearest_gate": "GATE_B",
+      "nearest_restroom": "RESTROOM_E2",
+      "nearest_food_stall": "FOOD_E2",
+      "level": "Lower Bowl",
+      "notes": "Prime midfield seating. High demand section."
+    },
+    {
+      "id": "SEC_141",
+      "name": "Section 141 (Lower South)",
+      "nearest_gate": "GATE_C",
+      "nearest_restroom": "RESTROOM_S1",
+      "nearest_food_stall": "FOOD_S1",
+      "level": "Lower Bowl",
+      "notes": "South end zone. Great for penalty shootout drama."
+    },
+    {
+      "id": "SEC_155",
+      "name": "Section 155 (Lower South-West)",
+      "nearest_gate": "GATE_C",
+      "nearest_restroom": "RESTROOM_SW1",
+      "nearest_food_stall": "FOOD_SW1",
+      "level": "Lower Bowl",
+      "notes": "Corner lower bowl. Good sightlines to both goals."
+    },
+    {
+      "id": "SEC_200",
+      "name": "Section 200 (Upper Club East)",
+      "nearest_gate": "GATE_D",
+      "nearest_restroom": "RESTROOM_CLUB1",
+      "nearest_food_stall": "FOOD_CLUB1",
+      "level": "Club Level",
+      "notes": "Premium seating with lounge access. Climate-controlled concourse."
+    },
+    {
+      "id": "SEC_210",
+      "name": "Section 210 (Upper Club West)",
+      "nearest_gate": "GATE_D",
+      "nearest_restroom": "RESTROOM_CLUB2",
+      "nearest_food_stall": "FOOD_CLUB2",
+      "level": "Club Level",
+      "notes": "VIP box area. In-seat service available."
+    },
+    {
+      "id": "SEC_300",
+      "name": "Section 300 (Upper North)",
+      "nearest_gate": "GATE_A",
+      "nearest_restroom": "RESTROOM_UP_N",
+      "nearest_food_stall": "FOOD_UP_N",
+      "level": "Upper Bowl",
+      "notes": "Upper deck north. Elevator access from Gate A lobby."
+    },
+    {
+      "id": "SEC_320",
+      "name": "Section 320 (Upper South Fan Zone)",
+      "nearest_gate": "GATE_E",
+      "nearest_restroom": "RESTROOM_UP_S",
+      "nearest_food_stall": "FOOD_UP_S",
+      "level": "Upper Bowl",
+      "notes": "Fan Zone seating — drums and chanting encouraged! Best atmosphere in the stadium."
+    }
+  ],
+  "facilities": {
+    "restrooms": [
+      { "id": "RESTROOM_N1", "location": "North Concourse, behind Section 100, Level 1", "accessible": true, "family_room": true },
+      { "id": "RESTROOM_NE1", "location": "North-East Concourse, near Section 110 ramp", "accessible": true, "family_room": false },
+      { "id": "RESTROOM_E1", "location": "East Concourse, Gate B inner lobby", "accessible": true, "family_room": true },
+      { "id": "RESTROOM_E2", "location": "East Concourse, Section 130 corridor", "accessible": false, "family_room": false },
+      { "id": "RESTROOM_S1", "location": "South Concourse, Gate C inner area", "accessible": true, "family_room": false },
+      { "id": "RESTROOM_SW1", "location": "South-West Concourse, near Section 155", "accessible": false, "family_room": false },
+      { "id": "RESTROOM_CLUB1", "location": "Club Level East, opposite Section 200 lounge", "accessible": true, "family_room": false },
+      { "id": "RESTROOM_CLUB2", "location": "Club Level West, VIP Suite corridor", "accessible": true, "family_room": false },
+      { "id": "RESTROOM_UP_N", "location": "Upper Deck North, Level 3 near elevator bank", "accessible": true, "family_room": false },
+      { "id": "RESTROOM_UP_S", "location": "Upper Deck South, Fan Zone concourse", "accessible": false, "family_room": false }
+    ],
+    "food_stalls": [
+      { "id": "FOOD_N1", "name": "North Bites", "location": "North Concourse, Section 100 side", "items": ["Hot dogs", "Nachos", "Beer", "Soft drinks", "Pretzels"], "halal": false, "vegan_options": true },
+      { "id": "FOOD_NE1", "name": "Corner Kick Café", "location": "North-East Concourse", "items": ["Burgers", "Fries", "Lemonade", "Coffee", "Veggie wraps"], "halal": false, "vegan_options": true },
+      { "id": "FOOD_E1", "name": "East End Eats", "location": "East Concourse, Gate B area", "items": ["Pizza", "Chicken sandwiches", "Sports drinks", "Ice cream"], "halal": true, "vegan_options": false },
+      { "id": "FOOD_E2", "name": "MidField Grill", "location": "East Concourse, Section 130 area", "items": ["Grilled sausages", "Loaded fries", "Craft beer", "Water", "Churros"], "halal": false, "vegan_options": false },
+      { "id": "FOOD_S1", "name": "South Goal Grub", "location": "South Concourse, Gate C inner", "items": ["Tacos", "Burritos", "Horchata", "Jalapeño poppers", "Agua fresca"], "halal": false, "vegan_options": true },
+      { "id": "FOOD_SW1", "name": "Sunset Snacks", "location": "South-West Concourse", "items": ["Hot dogs", "Popcorn", "Soda", "Candy", "Chips"], "halal": false, "vegan_options": false },
+      { "id": "FOOD_CLUB1", "name": "Champions Lounge Bar", "location": "Club Level East, Section 200 lounge", "items": ["Gourmet sliders", "Sushi rolls", "Cocktails", "Fine wine", "Artisan cheese board"], "halal": false, "vegan_options": true },
+      { "id": "FOOD_CLUB2", "name": "VIP Dining Suite", "location": "Club Level West, VIP area", "items": ["3-course plated meal", "Premium bar", "Dessert station", "Champagne"], "halal": true, "vegan_options": true },
+      { "id": "FOOD_UP_N", "name": "Upper Deck Snack Bar", "location": "Upper Deck North, Level 3", "items": ["Hot dogs", "Nachos", "Beer", "Soft drinks"], "halal": false, "vegan_options": false },
+      { "id": "FOOD_UP_S", "name": "Fan Zone Food Court", "location": "Upper Deck South, Fan Zone", "items": ["Street tacos", "Buffalo wings", "Energy drinks", "Popcorn", "Soft pretzels"], "halal": false, "vegan_options": true }
+    ],
+    "medical": [
+      { "id": "MED_1", "name": "First Aid Station A", "location": "North Concourse, near Gate A, clearly marked with red cross sign", "services": ["Basic first aid", "AED defibrillator", "Wheelchair lending"] },
+      { "id": "MED_2", "name": "First Aid Station B", "location": "East Concourse, Gate B, next to Guest Services desk", "services": ["Basic first aid", "Medication storage", "Quiet room for distress"] },
+      { "id": "MED_3", "name": "Medical Center (Main)", "location": "South Concourse, Section 145, Ground Floor — full medical team on site", "services": ["Emergency care", "Paramedics", "Ambulance bay access", "AED"] },
+      { "id": "MED_4", "name": "First Aid Station D", "location": "Club Level West, near Gate D elevator", "services": ["Basic first aid", "AED defibrillator"] }
+    ],
+    "accessible_routes": [
+      { "id": "ACC_1", "description": "Gate A → Section 100 accessible path: Enter Gate A, follow blue accessibility signs, take elevator Bank A to Level 1. Drop-off loop available outside Gate A for vehicles." },
+      { "id": "ACC_2", "description": "Gate B → Section 121 accessible path: Enter Gate B, ramp to Level 1 on the right. No steps. Accessible seating blocks in rows AA-CC." },
+      { "id": "ACC_3", "description": "Gate D → Club Level accessible path: Dedicated elevator just inside Gate D entrance. Club Level sections 200–220 fully wheelchair accessible with companion seating." },
+      { "id": "ACC_4", "description": "Upper Deck Access (Sections 300+): Use Gate A or Gate E elevator banks only. Elevators marked with blue 'UP' signs. Allow extra time — elevator capacity is limited on matchday." }
+    ]
+  },
+  "transport": {
+    "metro_subway": {
+      "line": "NJ Transit Meadowlands Rail Line",
+      "nearest_station": "Meadowlands Station (adjacent to stadium)",
+      "from_nyc": "Take NJTransit from Penn Station (New York) → Secaucus Junction → Meadowlands. Journey ~35 min. Service runs every 20 min from 3 hours before kickoff.",
+      "last_train_after_match": "Special post-match trains run for 2 hours after final whistle. Check NJTransit app for live schedule.",
+      "fare": "Approx. $8.50 one way from Penn Station. Buy tickets via NJTransit app to avoid queues."
+    },
+    "shuttle": {
+      "routes": [
+        { "name": "Shuttle Route S1", "from": "Times Square Fan Hub (42nd St & 7th Ave)", "frequency": "Every 15 min from 3h before kickoff", "fare": "$15 round trip", "notes": "Fastest shuttle option. Pre-book on FIFA2026.com" },
+        { "name": "Shuttle Route S2", "from": "Newark Liberty Airport (Terminal B)", "frequency": "Every 20 min from 4h before kickoff", "fare": "$12 one way", "notes": "For arriving international fans." },
+        { "name": "Shuttle Route S3", "from": "Hoboken Terminal", "frequency": "Every 25 min from 2.5h before kickoff", "fare": "$10 round trip", "notes": "Good option from PATH train connections." }
+      ]
+    },
+    "parking": {
+      "lots": [
+        { "name": "Lot 1 (North — Gate A)", "capacity": 2500, "fare": "$50 per vehicle", "pre_book": true, "ev_charging": true, "notes": "Closest to Gate A. Sells out — pre-book at MetLifeStadium.com" },
+        { "name": "Lot 4 (East — Gate B/E)", "capacity": 4000, "fare": "$40 per vehicle", "pre_book": true, "ev_charging": false, "notes": "Largest lot. Accessible parking spaces available. Day-of tickets may be available." },
+        { "name": "Lot 6 (South — Gate C)", "capacity": 1800, "fare": "$35 per vehicle", "pre_book": false, "ev_charging": false, "notes": "First-come-first-served. Opens 3h before kickoff. Cash and card accepted." },
+        { "name": "Lot 7 (VIP West — Gate D)", "capacity": 500, "fare": "$120 per vehicle", "pre_book": true, "ev_charging": true, "notes": "VIP/Suite ticket holders only. Valet available for $150." }
+      ],
+      "rideshare": "Uber/Lyft designated drop-off at Rideshare Zone B (East of Gate E). Use app directions — do NOT use Lot 4 entrance for rideshare. Post-match pickup can take 30–60 min — plan accordingly."
+    }
+  },
+  "faqs": [
+    {
+      "question": "What items are prohibited inside the stadium?",
+      "answer": "Prohibited items include: large bags (over 14\" x 14\" x 6\"), outside food/beverages (sealed water bottles allowed), professional cameras with detachable lenses, umbrellas, noise-makers (except clappers), selfie sticks, drones, and any weapons. A full list is on the official FIFA2026 website. Bag check is available at Gate C (South) for $10."
+    },
+    {
+      "question": "Can I bring my child? Is there a family area?",
+      "answer": "Yes! Children under 3 are free if they sit on a parent's lap (no separate seat). Family restrooms are available near Gates A and B. A designated Kids Zone is in the Fan Plaza (Gate E area). Strollers must be checked at Gate A or B — stroller tags are free."
+    },
+    {
+      "question": "Where can I find lost & found or guest services?",
+      "answer": "Guest Services desks are located at: Gate A (North), Gate B (East inner lobby), and Gate D (Club Level). Lost & Found is managed from the Gate B Guest Services desk during and after the match. For post-event lost items, call the stadium hotline: 1-800-METLIFE or email guestservices@metlifestadium.com."
+    },
+    {
+      "question": "Is the stadium cashless?",
+      "answer": "Yes, MetLife Stadium is fully cashless for all food, beverage, and merchandise transactions. All major credit/debit cards and mobile payments (Apple Pay, Google Pay, Samsung Pay) are accepted. Cash-to-card kiosks are available near Gates A and B if you need to convert cash."
+    },
+    {
+      "question": "What happens if there is a weather emergency or match delay?",
+      "answer": "In case of lightning or severe weather, announcements will be made over the PA system and stadium screens. Fans will be asked to shelter in the lower concourse areas — do NOT leave the stadium. Match delays are announced by FIFA officials. Check the FIFA2026 official app for real-time updates. Emergency exits are clearly marked in red throughout all concourses."
+    }
+  ]
+}

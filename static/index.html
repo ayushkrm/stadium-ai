@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StadiumAI — Your multilingual AI assistant for FIFA World Cup 2026 at MetLife Stadium. Get instant answers about gates, food, transport, and more." />
+  <title>StadiumAI — FIFA World Cup 2026 Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =============================================
+       DESIGN TOKENS
+    ============================================= */
+    :root {
+      --bg-deep:       #070b14;
+      --bg-card:       #0d1526;
+      --bg-input:      #111b30;
+      --bg-user-msg:   #1a3a6b;
+      --bg-bot-msg:    #131f38;
+      --accent-blue:   #2563eb;
+      --accent-cyan:   #06b6d4;
+      --accent-gold:   #f59e0b;
+      --accent-green:  #10b981;
+      --accent-red:    #ef4444;
+      --text-primary:  #f0f6ff;
+      --text-secondary:#8ba3c7;
+      --text-muted:    #4a6080;
+      --border-subtle: rgba(255,255,255,0.07);
+      --border-active: rgba(37,99,235,0.6);
+      --glow-blue:     rgba(37,99,235,0.25);
+      --glow-cyan:     rgba(6,182,212,0.15);
+      --radius-md:     12px;
+      --radius-lg:     20px;
+      --radius-xl:     28px;
+      --transition:    0.22s cubic-bezier(0.4,0,0.2,1);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font);
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      overflow: hidden;
+    }
+
+    /* =============================================
+       ANIMATED BACKGROUND
+    ============================================= */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 10%, rgba(37,99,235,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 90%, rgba(6,182,212,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 50% 50%, rgba(245,158,11,0.04) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =============================================
+       LAYOUT
+    ============================================= */
+    #app {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* =============================================
+       HEADER
+    ============================================= */
+    #header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px var(--glow-blue);
+    }
+
+    .header-titles h1 {
+      font-size: 18px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--text-primary), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.3px;
+    }
+
+    .header-titles p {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+      letter-spacing: 0.3px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #status-dot {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    
+    .lang-select {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font);
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      outline: none;
+      cursor: pointer;
+      transition: border-color var(--transition);
+    }
+
+    .lang-select:focus {
+      border-color: var(--border-active);
+    }
+
+    #status-dot .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    /* =============================================
+       QUICK CHIPS
+    ============================================= */
+    #chips-container {
+      display: flex;
+      gap: 8px;
+      padding: 12px 0 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+
+    #chips-container::-webkit-scrollbar { display: none; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .chip:hover {
+      background: rgba(37,99,235,0.2);
+      border-color: var(--border-active);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .chip:active { transform: translateY(0); }
+
+    /* =============================================
+       MESSAGE LIST
+    ============================================= */
+    #messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-behavior: smooth;
+    }
+
+    #messages::-webkit-scrollbar { width: 4px; }
+    #messages::-webkit-scrollbar-track { background: transparent; }
+    #messages::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 2px; }
+
+    /* ---- Welcome placeholder ---- */
+    #welcome {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 16px;
+      animation: fade-in 0.6s ease;
+    }
+
+    .welcome-icon {
+      font-size: 52px;
+      filter: drop-shadow(0 0 24px rgba(6,182,212,0.4));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    .welcome-text {
+      text-align: center;
+    }
+
+    .welcome-text h2 {
+      font-size: 22px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--text-primary), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .welcome-text p {
+      margin-top: 6px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      max-width: 360px;
+      line-height: 1.6;
+    }
+
+    .welcome-langs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .welcome-langs span {
+      padding: 3px 10px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    /* ---- Message bubbles ---- */
+    .message-row {
+      display: flex;
+      gap: 10px;
+      animation: msg-enter 0.2s ease-out forwards;
+    }
+
+    @keyframes msg-enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .message-row.user { flex-direction: row-reverse; }
+    .message-row.bot  { flex-direction: row; }
+
+    .msg-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px var(--glow-blue);
+      margin-top: 2px;
+    }
+
+    .msg-content {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 78%;
+    }
+
+    .message-row.user .msg-content { align-items: flex-end; }
+    .message-row.bot .msg-content  { align-items: flex-start; }
+
+    .bubble {
+      padding: 11px 15px;
+      border-radius: var(--radius-lg);
+      font-size: 14px;
+      line-height: 1.65;
+      word-break: break-word;
+      position: relative;
+    }
+
+    .message-row.user .bubble {
+      background: linear-gradient(135deg, var(--accent-blue), #1e40af);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+    }
+
+    .message-row.bot .bubble {
+      background: var(--bg-bot-msg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-bottom-left-radius: 4px;
+    }
+
+    .message-row.bot .bubble.error {
+      border-color: rgba(239,68,68,0.4);
+      background: rgba(239,68,68,0.08);
+    }
+
+    /* ---- Markdown-like formatting in bot bubbles ---- */
+    .bubble strong { color: var(--accent-cyan); font-weight: 600; }
+    .bubble em     { color: var(--text-secondary); }
+    .bubble ul     { padding-left: 18px; margin: 6px 0; }
+    .bubble li     { margin: 3px 0; }
+
+    /* ---- Meta row (timestamp + lang badge) ---- */
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--text-muted);
+      padding: 0 4px;
+    }
+
+    .lang-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: var(--text-secondary);
+    }
+    
+    .lang-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    /* ---- Typing indicator ---- */
+    #typing-indicator {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 12px 15px;
+      background: var(--bg-bot-msg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      border-bottom-left-radius: 4px;
+      width: fit-content;
+      margin-left: 38px; /* offset for avatar */
+      animation: msg-enter 0.2s ease-out forwards;
+    }
+
+    #typing-indicator.visible { display: flex; }
+
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      animation: typing-bounce 1.2s ease-in-out infinite;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typing-bounce {
+      0%, 100% { transform: translateY(0); opacity: 0.4; }
+      50%       { transform: translateY(-5px); opacity: 1; }
+    }
+
+    /* =============================================
+       INPUT AREA
+    ============================================= */
+    #input-area {
+      flex-shrink: 0;
+      padding: 12px 0 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    #input-form {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 8px 8px 8px 16px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    #input-form:focus-within {
+      border-color: var(--border-active);
+      box-shadow: 0 0 0 3px var(--glow-blue);
+    }
+
+    #user-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: var(--font);
+      font-size: 14px;
+      resize: none;
+      max-height: 120px;
+      min-height: 24px;
+      line-height: 1.5;
+      padding: 4px 0;
+      scrollbar-width: thin;
+    }
+
+    #user-input::placeholder { color: var(--text-muted); }
+
+    /* Action buttons */
+    .action-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+
+    #mic-btn {
+      background: rgba(255,255,255,0.06);
+      color: var(--text-secondary);
+    }
+
+    #mic-btn:hover:not(:disabled) {
+      background: rgba(6,182,212,0.2);
+      color: var(--accent-cyan);
+    }
+
+    #mic-btn.listening {
+      background: rgba(239,68,68,0.2);
+      color: var(--accent-red);
+      animation: mic-pulse 1s ease-in-out infinite;
+    }
+
+    @keyframes mic-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.4); }
+      50%       { box-shadow: 0 0 0 8px rgba(239,68,68,0); }
+    }
+
+    #mic-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    #send-btn {
+      background: linear-gradient(135deg, var(--accent-blue), #1d4ed8);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37,99,235,0.4);
+    }
+
+    #send-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #1d4ed8, var(--accent-cyan));
+      box-shadow: 0 4px 16px rgba(37,99,235,0.5);
+      transform: translateY(-1px);
+    }
+
+    #send-btn:active:not(:disabled) { transform: translateY(0); }
+
+    #send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* =============================================
+       FOOTER NOTE
+    ============================================= */
+    #footer-note {
+      text-align: center;
+      font-size: 10px;
+      color: var(--text-muted);
+      padding: 0 0 6px;
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 600px) {
+      #app { padding: 0 10px; }
+      .bubble { max-width: 92%; font-size: 13px; }
+      .header-titles h1 { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+
+    <!-- HEADER -->
+    <header id="header">
+      <div class="header-left">
+        <div class="logo-icon" aria-hidden="true">⚽</div>
+        <div class="header-titles">
+          <h1>StadiumAI</h1>
+          <p>FIFA World Cup 2026 · MetLife Stadium</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <select id="lang-select" class="lang-select" aria-label="Pinned language">
+          <option value="auto">Language: Auto</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="hi">हिंदी</option>
+          <option value="pt">Português</option>
+          <option value="ja">日本語</option>
+          <option value="fr">Français</option>
+          <option value="ar">العربية</option>
+        </select>
+        <div id="status-dot" aria-label="System online">
+          <div class="dot"></div>
+          <span>Online</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- QUICK CHIPS -->
+    <nav id="chips-container" aria-label="Quick questions">
+      <button class="chip" data-query="Which gate should I use for Section 121?">🚪 My Gate</button>
+      <button class="chip" data-query="Where is the nearest food stall to Section 130?">🍔 Food Near Me</button>
+      <button class="chip" data-query="How do I get here by NJ Transit?">🚆 Transit</button>
+      <button class="chip" data-query="Where is the nearest restroom to Gate B?">🚻 Restrooms</button>
+      <button class="chip" data-query="Where is the nearest First Aid station?">🏥 First Aid</button>
+      <button class="chip" data-query="Is the stadium cashless? What payments are accepted?">💳 Payments</button>
+      <button class="chip" data-query="मुझे Section 320 कैसे पहुँचना है? (Hindi)">🇮🇳 हिंदी</button>
+      <button class="chip" data-query="¿Dónde puedo encontrar comida vegana en el estadio?">🇪🇸 Español</button>
+    </nav>
+
+    <!-- MESSAGE LIST -->
+    <main id="messages" aria-live="polite" aria-label="Chat messages">
+      <div id="welcome">
+        <div class="welcome-icon">🏟️</div>
+        <div class="welcome-text">
+          <h2>Welcome to StadiumAI</h2>
+          <p>Your AI-powered guide for FIFA World Cup 2026 at MetLife Stadium. Ask me anything about gates, food, transport, and more.</p>
+        </div>
+        <div class="welcome-langs">
+          <span>🇺🇸 English</span>
+          <span>🇮🇳 हिंदी</span>
+          <span>🇪🇸 Español</span>
+          <span>🇫🇷 Français</span>
+          <span>🇸🇦 العربية</span>
+          <span>🇧🇷 Português</span>
+        </div>
+      </div>
+      <!-- Typing indicator -->
+      <div id="typing-indicator" aria-label="Assistant is typing" role="status">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+    </main>
+
+    <!-- INPUT AREA -->
+    <div id="input-area">
+      <form id="input-form" onsubmit="return false;" aria-label="Chat input">
+        <textarea
+          id="user-input"
+          placeholder="Ask anything about the stadium… (any language)"
+          rows="1"
+          aria-label="Your message"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="true"
+          maxlength="600"
+        ></textarea>
+        <button id="mic-btn" type="button" title="Voice input" aria-label="Start voice input">🎙️</button>
+        <button id="send-btn" type="submit" title="Send message" aria-label="Send message">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+      <p id="footer-note">Powered by Gemini · Answers based on official stadium data · FIFA World Cup 2026</p>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
