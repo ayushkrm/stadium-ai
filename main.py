@@ -59,9 +59,9 @@ app.add_middleware(
 
 # ---------------------------------------------------------------------------
 # Model — via OpenRouter
-# Route: google/gemini-2.5-flash  (OpenRouter model id)
+# Override with OPENROUTER_MODEL if OpenRouter retires this model
 # ---------------------------------------------------------------------------
-OPENROUTER_MODEL = "google/gemini-2.5-flash"
+OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "google/gemini-3.5-flash-lite")
 
 # Optional: OpenRouter site headers (recommended for rate limit transparency)
 OPENROUTER_HEADERS = {
